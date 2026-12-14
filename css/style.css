@@ -1123,3 +1123,86 @@ blockquote {
         opacity: .10;
     }
 }
+
+
+/* -------------------------------------------------------
+   HERO COMPOSITION — balanced negative space + HA signature
+-------------------------------------------------------- */
+.intro {
+    padding-top: clamp(88px, 9.5vw, 132px);
+    padding-bottom: clamp(36px, 4.5vw, 58px);
+}
+
+.intro-grid {
+    align-items: center;
+    gap: clamp(54px, 7vw, 104px);
+}
+
+.intro::before {
+    left: auto;
+    right: clamp(24px, 7vw, 112px);
+    top: 8%;
+    width: clamp(340px, 42vw, 560px);
+    opacity: .095;
+}
+
+.intro-bottom {
+    margin-top: clamp(82px, 8.5vw, 116px);
+}
+
+@media (min-width: 1100px) {
+    .intro-copy {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 800px) {
+    .intro {
+        padding-top: 76px;
+        padding-bottom: 34px;
+    }
+
+    .intro-grid {
+        align-items: start;
+        gap: 30px;
+    }
+
+    .intro::before {
+        left: auto;
+        right: -24px;
+        top: 8%;
+        width: clamp(270px, 48vw, 350px);
+        opacity: .085;
+    }
+
+    .intro-bottom {
+        margin-top: 76px;
+    }
+}
+
+@media (max-width: 520px) {
+    .intro {
+        padding-top: 62px;
+        padding-bottom: 26px;
+    }
+
+    .intro-grid {
+        gap: 22px;
+    }
+
+    .intro::before {
+        left: auto;
+        right: -58px;
+        top: 8%;
+        width: 270px;
+        opacity: .075;
+    }
+
+    .intro-copy {
+        padding-top: 18px;
+    }
+
+    .intro-bottom {
+        margin-top: 58px;
+    }
+}
