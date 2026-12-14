@@ -1206,3 +1206,48 @@ blockquote {
         margin-top: 58px;
     }
 }
+
+
+/* PORTRAIT WASH — a quiet, tonal echo of the artist in the opening frame */
+.intro::after {
+    width: min(72%, 900px);
+    opacity: .20;
+    background-image:
+        url("../images/H1.jpeg"),
+        repeating-linear-gradient(
+            118deg,
+            transparent 0,
+            transparent 47px,
+            rgba(223, 190, 155, .10) 48px,
+            transparent 49px,
+            transparent 96px
+        );
+    background-size: auto 116%, auto;
+    background-position: left center, left top;
+    background-repeat: no-repeat, repeat;
+    filter: grayscale(1) sepia(.28) contrast(.88);
+    mask-image: radial-gradient(ellipse at 28% 50%, #000 0%, rgba(0, 0, 0, .78) 42%, rgba(0, 0, 0, .24) 68%, transparent 88%);
+    -webkit-mask-image: radial-gradient(ellipse at 28% 50%, #000 0%, rgba(0, 0, 0, .78) 42%, rgba(0, 0, 0, .24) 68%, transparent 88%);
+}
+
+@media (max-width: 800px) {
+    .intro::after {
+        width: 88%;
+        opacity: .15;
+        background-size: auto 92%, auto;
+        background-position: left center, left top;
+        mask-image: radial-gradient(ellipse at 20% 48%, #000 0%, rgba(0, 0, 0, .62) 46%, transparent 82%);
+        -webkit-mask-image: radial-gradient(ellipse at 20% 48%, #000 0%, rgba(0, 0, 0, .62) 46%, transparent 82%);
+    }
+}
+
+@media (max-width: 520px) {
+    .intro::after {
+        width: 100%;
+        opacity: .12;
+        background-size: auto 76%, auto;
+        background-position: left center, left top;
+        mask-image: radial-gradient(ellipse at 16% 46%, #000 0%, rgba(0, 0, 0, .52) 42%, transparent 78%);
+        -webkit-mask-image: radial-gradient(ellipse at 16% 46%, #000 0%, rgba(0, 0, 0, .52) 42%, transparent 78%);
+    }
+}
