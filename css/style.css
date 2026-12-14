@@ -1089,3 +1089,37 @@ blockquote {
     .about-secondary-portrait { grid-template-columns: minmax(120px, .7fr) 1fr; gap: 15px; }
     .about-secondary-portrait figcaption { flex-direction: column; gap: 6px; font-size: 8px; }
 }
+
+
+/* EDITORIAL SIGNATURE — the artist's mark in the opening frame */
+.intro::before {
+    left: clamp(24px, 6vw, 96px);
+    top: 13%;
+    width: clamp(250px, 32vw, 430px);
+    border: 0;
+    border-radius: 0;
+    background-color: #c58a60;
+    background-image: none;
+    -webkit-mask: url("../images/ha-editorial.svg") center / contain no-repeat;
+    mask: url("../images/ha-editorial.svg") center / contain no-repeat;
+    opacity: .13;
+    box-shadow: none;
+}
+
+@media (max-width: 800px) {
+    .intro::before {
+        left: 10px;
+        top: 18%;
+        width: clamp(220px, 38vw, 300px);
+        opacity: .11;
+    }
+}
+
+@media (max-width: 520px) {
+    .intro::before {
+        left: -42px;
+        top: 13%;
+        width: 225px;
+        opacity: .10;
+    }
+}
