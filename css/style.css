@@ -76,9 +76,24 @@ a:focus-visible {
 
 .wordmark {
     display: inline-flex;
-    flex-direction: column;
+    flex-direction: row;
+    align-items: center;
+    gap: 13px;
     line-height: 1.35;
     flex-shrink: 0;
+}
+.brand-mark {
+    display: block;
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+    filter: invert(1);
+    flex: 0 0 auto;
+}
+.wordmark-copy {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.45;
 }
 .wordmark-fa { font-weight: 700; font-size: 16px; }
 .wordmark-en {
@@ -441,6 +456,8 @@ blockquote {
     body { font-size: 14px; }
     .section-wrap { width: calc(100% - 36px); }
     .site-header { padding: 17px 18px; }
+    .brand-mark { width: 46px; height: 46px; }
+    .wordmark { gap: 10px; }
     .wordmark-fa { font-size: 14px; }
     .main-nav { overflow-x: auto; padding-bottom: 5px; }
     .main-nav a { flex: 0 0 auto; }
