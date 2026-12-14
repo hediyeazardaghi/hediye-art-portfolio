@@ -470,3 +470,267 @@ blockquote {
         animation-iteration-count: 1 !important;
     }
 }
+
+/* -------------------------------------------------------
+   ENTRY EXPERIENCE / The light threshold
+   A distinct, cinematic opening for Hediye's art world.
+   Existing copy, artwork and page structure remain intact.
+-------------------------------------------------------- */
+
+.site-header {
+    position: relative;
+    z-index: 5;
+    min-height: 104px;
+    padding-inline: 5vw;
+    background: #171816;
+    color: #f0ede6;
+    border-bottom: 1px solid rgba(240, 237, 230, .13);
+}
+
+.site-header .wordmark-en,
+.site-header .main-nav a span {
+    color: #aaa99f;
+}
+
+.site-header .main-nav a {
+    position: relative;
+    padding-block: 8px;
+    color: #e8e3d9;
+}
+
+.site-header .main-nav a::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 1px;
+    width: 0;
+    height: 1px;
+    background: #c58a60;
+    transition: width .35s ease;
+}
+
+.site-header .main-nav a:hover::after,
+.site-header .main-nav a:focus-visible::after {
+    width: 100%;
+}
+
+.site-header .header-index {
+    padding: 10px 0 10px 14px;
+    border-left: 1px solid rgba(240, 237, 230, .22);
+    color: #e8e3d9;
+}
+
+.intro {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: 100%;
+    padding: clamp(76px, 9vw, 130px) 5vw 30px;
+    color: #f0ede6;
+    background:
+        radial-gradient(ellipse at 12% 72%, rgba(166, 100, 61, .15), transparent 34%),
+        radial-gradient(ellipse at 82% 18%, rgba(215, 187, 145, .08), transparent 28%),
+        #171816;
+}
+
+.intro::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: clamp(12px, 8vw, 130px);
+    top: 17%;
+    width: clamp(230px, 31vw, 440px);
+    aspect-ratio: 1;
+    border: 1px solid rgba(204, 157, 116, .23);
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, transparent 39%, rgba(201, 145, 99, .07) 39.3%, transparent 40%),
+        radial-gradient(circle, transparent 57%, rgba(201, 145, 99, .12) 57.3%, transparent 57.7%),
+        radial-gradient(circle at 50% 50%, rgba(191, 126, 79, .13), transparent 68%);
+    box-shadow:
+        0 0 70px rgba(173, 105, 61, .09),
+        inset 0 0 55px rgba(173, 105, 61, .06);
+    pointer-events: none;
+}
+
+.intro::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 0;
+    top: 0;
+    width: 46%;
+    height: 100%;
+    opacity: .16;
+    background: repeating-linear-gradient(
+        118deg,
+        transparent 0,
+        transparent 47px,
+        rgba(223, 190, 155, .13) 48px,
+        transparent 49px,
+        transparent 96px
+    );
+    mask-image: linear-gradient(90deg, #000, transparent);
+    pointer-events: none;
+}
+
+.intro-grid,
+.intro > .eyebrow,
+.intro-bottom {
+    position: relative;
+    z-index: 1;
+}
+
+.intro .eyebrow,
+.intro-bottom {
+    color: #aaa99f;
+}
+
+.intro h1 {
+    font-size: clamp(58px, 8.6vw, 124px);
+    line-height: 1.28;
+    letter-spacing: -.065em;
+    text-shadow: 0 8px 45px rgba(0, 0, 0, .22);
+}
+
+.intro h1 em {
+    color: #c58a60;
+    font-style: italic;
+}
+
+.intro-copy {
+    max-width: 390px;
+    padding: 0 0 18px;
+}
+
+.intro-en {
+    color: #d3a27c;
+    font-size: 21px;
+}
+
+.intro-copy > p:not(.intro-en) {
+    max-width: 360px;
+    color: #c7c2b8;
+    line-height: 2.15;
+}
+
+.intro .text-link {
+    margin-top: 24px;
+    padding-bottom: 10px;
+    border-color: rgba(222, 190, 160, .6);
+    color: #f0ede6;
+    transition: color .25s ease, border-color .25s ease;
+}
+
+.intro .text-link:hover {
+    color: #d5a27a;
+    border-color: #d5a27a;
+}
+
+.intro .text-link span {
+    color: #aaa99f;
+}
+
+.intro-bottom {
+    margin-top: clamp(76px, 10vw, 138px);
+    padding-top: 17px;
+    border-color: rgba(240, 237, 230, .19);
+    letter-spacing: .16em;
+}
+
+.featured-section {
+    margin-top: 0;
+    border-top: 1px solid rgba(197, 138, 96, .3);
+}
+
+@media (min-width: 1100px) {
+    .intro-grid {
+        grid-template-columns: 1.05fr .95fr;
+        gap: 7vw;
+    }
+
+    .intro-copy {
+        margin-left: 2vw;
+    }
+}
+
+@media (max-width: 800px) {
+    .site-header {
+        background: #171816;
+    }
+
+    .intro {
+        padding-inline: 4.5vw;
+    }
+
+    .intro::before {
+        left: -55px;
+        top: 25%;
+        width: 290px;
+        opacity: .75;
+    }
+
+    .intro::after {
+        width: 70%;
+    }
+
+    .intro-copy {
+        position: relative;
+        max-width: 520px;
+    }
+}
+
+@media (max-width: 520px) {
+    .site-header {
+        min-height: 96px;
+        padding: 16px 18px 12px;
+    }
+
+    .site-header .wordmark-en {
+        color: #aaa99f;
+    }
+
+    .site-header .main-nav {
+        border-top: 1px solid rgba(240, 237, 230, .12);
+        padding-top: 9px;
+    }
+
+    .site-header .main-nav a {
+        color: #e8e3d9;
+    }
+
+    .intro {
+        padding: 62px 18px 24px;
+    }
+
+    .intro::before {
+        left: -105px;
+        top: 21%;
+        width: 260px;
+    }
+
+    .intro::after {
+        width: 100%;
+        opacity: .1;
+    }
+
+    .intro h1 {
+        font-size: clamp(53px, 14vw, 68px);
+        line-height: 1.35;
+    }
+
+    .intro-copy {
+        padding-top: 24px;
+        max-width: 100%;
+    }
+
+    .intro-copy > p:not(.intro-en) {
+        max-width: 330px;
+    }
+
+    .intro-bottom {
+        margin-top: 65px;
+        padding-top: 13px;
+        font-size: 8px;
+    }
+}
