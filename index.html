@@ -433,6 +433,15 @@
         </section>
     </main>
 
+    <dialog class="artwork-lightbox" id="artwork-lightbox" aria-label="نمایش بزرگ اثر هنری">
+        <div class="lightbox-toolbar">
+            <p class="lightbox-caption" id="lightbox-caption">ARTWORK DETAIL</p>
+            <button class="lightbox-close" type="button" aria-label="بستن تصویر بزرگ">بستن <span aria-hidden="true">×</span></button>
+        </div>
+        <img class="lightbox-image" id="lightbox-image" src="" alt="">
+        <p class="lightbox-hint">برای خروج، کلید Escape یا دکمه بستن را انتخاب کنید.</p>
+    </dialog>
+
     <footer class="site-footer">
         <a class="wordmark" href="#home">
             <span class="wordmark-fa">هدیه آذر داغی</span>
@@ -441,5 +450,50 @@
         <span>© 2026 — ALL RIGHTS RESERVED</span>
         <a href="#home">بازگشت به بالا ↑</a>
     </footer>
+    <script>
+    (() => {
+        const lightbox = document.getElementById('artwork-lightbox');
+        const lightboxImage = document.getElementById('lightbox-image');
+        const caption = document.getElementById('lightbox-caption');
+        const closeButton = lightbox.querySelector('.lightbox-close');
+
+        document.querySelectorAll('.profile-figure img').forEach((image) => {
+            image.classList.add('is-zoomable');
+            image.tabIndex = 0;
+            image.setAttribute('role', 'button');
+            image.setAttribute('aria-label', 'نمایش بزرگ تصویر: ' + image.alt);
+
+            const openLightbox = () => {
+                lightboxImage.src = image.currentSrc || image.src;
+                lightboxImage.alt = image.alt;
+                caption.textContent = image.closest('.artwork-profile')
+                    .querySelector('.profile-title h2').textContent + ' / ' +
+                    image.closest('.artwork-profile').querySelector('.profile-number').textContent;
+                lightbox.showModal();
+                closeButton.focus();
+            };
+
+            image.addEventListener('click', openLightbox);
+            image.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    openLightbox();
+                }
+            });
+        });
+
+        const closeLightbox = () => {
+            if (lightbox.open) lightbox.close();
+        };
+
+        closeButton.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (event) => {
+            if (event.target === lightbox) closeLightbox();
+        });
+        lightbox.addEventListener('close', () => {
+            lightboxImage.removeAttribute('src');
+        });
+    })();
+    </script>
 </body>
 </html>
